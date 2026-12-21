@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | Alberto Clocks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#c9a45c;
+    --black:#080808;
+}
+
+body{
+    background:var(--black);
+    color:white;
+    font-family:'Montserrat',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.topbar{
+    background:#b99559;
+    color:#111;
+    text-align:center;
+    padding:9px;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.header{
+    padding:23px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#090909;
+    border-bottom:1px solid #29241c;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:32px;
+    letter-spacing:4px;
+    color:var(--gold);
+    font-weight:600;
+}
+
+.logo span{
+    display:block;
+    text-align:center;
+    font-family:Montserrat,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:#aaa;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    font-size:11px;
+    letter-spacing:1px;
+    color:#ddd;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+.header-right{
+    color:var(--gold);
+    font-size:12px;
+}
+
+.hero{
+    text-align:center;
+    padding:65px 15px;
+    background:linear-gradient(#0009,#000c),
+    url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1500') center/cover;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+}
+
+.hero h1{
+    font-size:58px;
+    margin:12px 0;
+}
+
+.gold{
+    color:var(--gold);
+}
+
+.hero p{
+    color:#ccc;
+    font-size:12px;
+}
+
+section{
+    padding:75px 9%;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.watch-image{
+    overflow:hidden;
+    border:1px solid #302719;
+    background:#151515;
+}
+
+.watch-image img{
+    width:100%;
+    height:490px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.watch-image:hover img{
+    transform:scale(1.04);
+}
+
+.product-label{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.product-info h2{
+    font-size:58px;
+    margin:15px 0;
+}
+
+.rating{
+    color:var(--gold);
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+.description{
+    color:#aaa;
+    font-size:12px;
+    line-height:2;
+}
+
+.price{
+    color:var(--gold);
+    font-size:27px;
+    margin:25px 0;
+}
+
+.old-price{
+    color:#777;
+    text-decoration:line-through;
+    font-size:15px;
+    margin-left:10px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #302719;
+    margin:25px 0;
+}
+
+.specs h3{
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.specs p{
+    color:#aaa;
+    font-size:12px;
+    line-height:2.5;
+}
+
+.quantity{
+    margin:25px 0;
+}
+
+.quantity label{
+    font-size:12px;
+}
+
+.quantity input{
+    width:65px;
+    padding:12px;
+    margin-left:12px;
+    background:#171717;
+    border:1px solid var(--gold);
+    color:white;
+}
+
+.btn{
+    background:var(--gold);
+    color:#080808;
+    border:0;
+    padding:16px 32px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+}
+
+.message{
+    color:var(--gold);
+    margin-top:20px;
+    font-size:12px;
+}
+
+.features{
+    background:#111;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    gap:25px;
+}
+
+.feature{
+    padding:25px;
+}
+
+.feature h3{
+    color:var(--gold);
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:#999;
+    font-size:11px;
+    line-height:1.9;
+}
+
+.related{
+    text-align:center;
+}
+
+.related h2{
+    font-size:45px;
+    margin-bottom:35px;
+}
+
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.related-card{
+    background:#151515;
+    padding:15px;
+    border:1px solid #302719;
+    transition:.3s;
+}
+
+.related-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+}
+
+.related-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.related-card h3{
+    font-size:24px;
+    margin:15px 0;
+}
+
+.related-card a{
+    color:var(--gold);
+    font-size:11px;
+}
+
+footer{
+    text-align:center;
+    padding:40px 15px;
+    background:#050505;
+    color:#777;
+    font-size:11px;
+}
+
+footer a{
+    color:#aaa;
+    margin:10px;
+    display:inline-block;
+}
+
+footer p{
+    margin-top:15px;
+}
+
+@media(max-width:750px){
+
+    .header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .details{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .watch-image img{
+        height:350px;
+    }
+
+    .features,.related-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-info h2{
+        font-size:43px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+DISCOVER TIMELESS ELEGANCE — ALBERTO CLOCKS
+</div>
+
+<header class="header">
+
+<a href="index.html" class="logo">
+ALBERTO
+<span>PREMIUM TIMEPIECES</span>
+</a>
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="products.html">COLLECTION</a>
+<a href="details.html?watch=classic-gold">DETAILS</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+
+<div class="header-right">EST. IN STYLE</div>
+
+</header>
+
+<header class="hero">
+
+<div class="gold">EXCLUSIVE TIMEPIECES</div>
+
+<h1>PRODUCT <span class="gold">DETAILS</span></h1>
+
+<p>Discover the beauty of timeless luxury.</p>
+
+</header>
+
+<section>
+
+<div class="details">
+
+<div class="watch-image">
+<img id="watchImg" src="" alt="Alberto Watch">
+</div>
+
+<div class="product-info">
+
+<div class="product-label" id="productLabel"></div>
+
+<h2 id="watchName"></h2>
+
+<div class="rating">
+★★★★★ <span style="color:#aaa;font-size:11px;">Premium Design</span>
+</div>
+
+<p class="description" id="watchDescription"></p>
+
+<div class="price">
+<span id="watchPrice"></span>
+<span class="old-price" id="oldPrice"></span>
+</div>
+
+<hr>
+
+<div class="specs">
+
+<h3>Product Specifications</h3>
+
+<p>
+<strong>Brand:</strong> Alberto Clocks<br>
+<strong>Collection:</strong> <span id="collection"></span><br>
+<strong>Style:</strong> <span id="style"></span><br>
+<strong>Display:</strong> Analog<br>
+<strong>Color:</strong> <span id="color"></span><br>
+<strong>Material:</strong> Stainless Steel Style<br>
+<strong>Category:</strong> Premium Watch
+</p>
+
+</div>
+
+<div class="quantity">
+<label>Quantity:</label>
+<input type="number" id="quantity" value="1" min="1" max="10">
+</div>
+
+<button class="btn" onclick="addCart()">
+ADD TO CART
+</button>
+
+<p class="message" id="message"></p>
+
+</div>
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="feature">
+<h3>✧ Premium Design</h3>
+<p>Elegant designs inspired by timeless luxury.</p>
+</div>
+
+<div class="feature">
+<h3>◈ Quality Focus</h3>
+<p>Attention to detail in every timepiece.</p>
+</div>
+
+<div class="feature">
+<h3>◇ Timeless Style</h3>
+<p>Perfect for everyday wear and special occasions.</p>
+</div>
+
+</section>
+
+<section class="related">
+
+<h2>YOU MAY ALSO <span class="gold">LIKE</span></h2>
+
+<div class="related-grid" id="relatedGrid"></div>
+
+</section>
+
+<footer>
+
+<div class="logo">ALBERTO CLOCKS</div>
+
+<p>TIMELESS DESIGN. ENDLESS ELEGANCE.</p>
+
+<br>
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="products.html">COLLECTION</a>
+<a href="contact.html">CONTACT</a>
+
+<p>© 2026 ALBERTO CLOCKS. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+<script>
+
+// ALL WATCH PRODUCTS
+
+const watches = {
+
+"classic-gold":{
+name:"CLASSIC GOLD",
+category:"MEN'S COLLECTION",
+price:"Rs. 24,999",
+oldPrice:"Rs. 29,999",
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000",
+description:"Introducing the Alberto Classic Gold watch, a perfect combination of sophistication and timeless elegance. Designed for individuals who appreciate luxury, this beautiful timepiece adds a touch of class to every occasion.",
+collection:"Classic Series",
+style:"Luxury",
+color:"Gold & Black"
+},
+
+"royal-edition":{
+name:"ROYAL EDITION",
+category:"MEN'S COLLECTION",
+price:"Rs. 32,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1000",
+description:"The Royal Edition represents confidence and refined style. Its elegant appearance makes it a perfect choice for formal events and everyday occasions.",
+collection:"Royal Series",
+style:"Premium Luxury",
+color:"Silver & Black"
+},
+
+"elite-silver":{
+name:"ELITE SILVER",
+category:"WOMEN'S COLLECTION",
+price:"Rs. 28,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000",
+description:"Discover the Elite Silver watch, featuring a graceful appearance and modern elegance. A beautiful timepiece for those who appreciate simple luxury.",
+collection:"Elite Series",
+style:"Elegant",
+color:"Silver"
+},
+
+"midnight-black":{
+name:"MIDNIGHT BLACK",
+category:"MEN'S COLLECTION",
+price:"Rs. 35,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=1000",
+description:"The Midnight Black watch brings bold character and sophisticated style together. Its dark appearance creates a strong and timeless impression.",
+collection:"Midnight Series",
+style:"Modern Luxury",
+color:"Black"
+},
+
+"golden-charm":{
+name:"GOLDEN CHARM",
+category:"WOMEN'S COLLECTION",
+price:"Rs. 29,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=1000",
+description:"Golden Charm is designed with delicate beauty and a luxurious touch. Its elegant look adds sophistication to every outfit and occasion.",
+collection:"Charm Series",
+style:"Elegant Luxury",
+color:"Golden"
+},
+
+"classic-silver":{
+name:"CLASSIC SILVER",
+category:"MEN'S COLLECTION",
+price:"Rs. 27,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1506193095-80bc749473f2?w=1000",
+description:"A minimal and refined timepiece made for everyday sophistication. Classic Silver combines a clean appearance with timeless style.",
+collection:"Classic Series",
+style:"Minimal",
+color:"Silver"
+},
+
+"rose-elegance":{
+name:"ROSE ELEGANCE",
+category:"WOMEN'S COLLECTION",
+price:"Rs. 31,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1000",
+description:"Rose Elegance features beautiful details and a graceful appearance. A stylish timepiece that brings a touch of luxury to special moments.",
+collection:"Rose Series",
+style:"Elegant",
+color:"Rose Gold"
+},
+
+"prestige-black":{
+name:"PRESTIGE BLACK",
+category:"MEN'S COLLECTION",
+price:"Rs. 38,999",
+oldPrice:"",
+image:"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=1000",
+description:"Prestige Black is created for a contemporary and confident style. Its premium appearance makes it suitable for every special occasion.",
+collection:"Prestige Series",
+style:"Contemporary Luxury",
+color:"Black"
+}
+
+};
+
+
+// GET SELECTED WATCH FROM URL
+
+const params = new URLSearchParams(window.location.search);
+
+const selectedWatch = params.get("watch") || "classic-gold";
+
+const watch = watches[selectedWatch] || watches["classic-gold"];
+
+
+// SHOW SELECTED WATCH DETAILS
+
+document.getElementById("watchImg").src = watch.image;
+
+document.getElementById("watchImg").alt = watch.name;
+
+document.getElementById("productLabel").textContent = watch.category;
+
+document.getElementById("watchName").textContent = watch.name;
+
+document.getElementById("watchDescription").textContent = watch.description;
+
+document.getElementById("watchPrice").textContent = watch.price;
+
+document.getElementById("oldPrice").textContent = watch.oldPrice;
+
+document.getElementById("collection").textContent = watch.collection;
+
+document.getElementById("style").textContent = watch.style;
+
+document.getElementById("color").textContent = watch.color;
+
+document.title = watch.name + " | Alberto Clocks";
+
+
+// RELATED PRODUCTS
+
+const relatedGrid = document.getElementById("relatedGrid");
+
+Object.keys(watches).forEach(function(key){
+
+if(key !== selectedWatch){
+
+const item = watches[key];
+
+const card = document.createElement("div");
+
+card.className = "related-card";
+
+card.innerHTML = `
+<img src="${item.image}" alt="${item.name}">
+<h3>${item.name}</h3>
+<a href="details.html?watch=${key}">
+EXPLORE WATCH →
+</a>
+`;
+
+relatedGrid.appendChild(card);
+
+}
+
+});
+
+
+// ADD TO CART BUTTON
+
+function addCart(){
+
+let quantity = Number(document.getElementById("quantity").value);
+
+if(!Number.isInteger(quantity) || quantity < 1 || quantity > 10){
+
+alert("Please select quantity between 1 and 10");
+
+return;
+
+}
+
+document.getElementById("message").textContent =
+"✓ " + quantity + " " + watch.name + " Watch added to your cart!";
+
+}
+
+</script>
+
+</body>
+</html>

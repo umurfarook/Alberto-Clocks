@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Opportunities | Alberto Clocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--black:#080808}*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:#eee;font-family:Montserrat,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{min-height:86px;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #302719;background:#090909}
+.logo{font:30px Georgia,serif;letter-spacing:4px;color:var(--gold)}.logo small{display:block;font:8px Arial,sans-serif;letter-spacing:4px;color:#aaa;margin-top:5px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:10px;letter-spacing:1.5px;color:#ddd}nav a:hover{color:var(--gold)}
+.menu-toggle{background:none;border:1px solid var(--gold);width:42px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.menu-toggle span{width:20px;height:2px;background:var(--gold)}
+.hero{text-align:center;padding:85px 20px 70px;background:linear-gradient(#17130d,#080808)}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+.hero h1{font-size:clamp(40px,6vw,68px);letter-spacing:2px;margin:12px 0}.gold{color:var(--gold)}
+.hero p{max-width:650px;margin:auto;color:#aaa;font-size:13px}
+main{max-width:1000px;margin:auto;padding:60px 24px 85px}
+footer{text-align:center;padding:28px 15px;border-top:1px solid #302719;color:#888;font-size:10px;letter-spacing:2px}
+footer strong{display:block;color:var(--gold);font:22px Georgia,serif;letter-spacing:4px}
+.panel,.card{background:#111;border:1px solid #382d1c;padding:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card h3{color:var(--gold);font-size:25px;margin:8px 0}.card p,.panel p{font-size:12px;color:#aaa}
+.sidebar{position:fixed;z-index:30;right:0;top:0;width:350px;max-width:85%;height:100vh;padding:32px;background:#0b0b0b;border-left:1px solid var(--gold);transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.sidebar.active{transform:translateX(0)}.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #382d1c}
+.sidebar-head h2{color:var(--gold);font-size:25px;letter-spacing:3px}.sidebar-head small{display:block;color:#888;font:9px Arial;letter-spacing:4px}
+.close{background:none;border:0;color:var(--gold);font-size:32px;cursor:pointer}
+.sidebar-links{margin-top:25px}.sidebar-links a{display:flex;justify-content:space-between;padding:17px 3px;border-bottom:1px solid #302719;font-size:12px;color:#ddd}.sidebar-links a span{color:var(--gold);font-size:20px}
+.sidebar-foot{margin-top:auto;text-align:center;padding-top:22px;border-top:1px solid #382d1c;color:var(--gold);font:19px Georgia,serif;letter-spacing:3px}.sidebar-foot small{display:block;color:#777;font:9px Arial;letter-spacing:3px}
+.overlay{position:fixed;inset:0;background:#000b;z-index:29;opacity:0;visibility:hidden;transition:.3s}.overlay.active{opacity:1;visibility:visible}
+.btn{display:inline-block;background:var(--gold);color:#080808;padding:12px 23px;font-size:10px;font-weight:bold;letter-spacing:1.5px;margin-top:20px}
+@media(max-width:760px){header{flex-wrap:wrap;padding:15px 5%}nav{order:3;width:100%;justify-content:space-between;gap:8px}nav a{font-size:9px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">ALBERTO<small>PREMIUM TIMEPIECES</small></a>
+<nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="products.html">COLLECTION</a><a href="details.html">DETAILS</a><a href="contact.html">CONTACT</a></nav>
+<button class="menu-toggle" aria-label="Open menu" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-head"><h2>ALBERTO<small>MENU</small></h2><button class="close" aria-label="Close menu" onclick="toggleSidebar()">&times;</button></div>
+<div class="sidebar-links">
+<a href="help-support.html">Help &amp; Support <span>→</span></a>
+<a href="lucky-draw.html">Lucky Draw <span>→</span></a>
+<a href="job-opportunities.html">Job Opportunities <span>→</span></a>
+</div>
+<div class="sidebar-foot">ALBERTO CLOCKS<small>PREMIUM TIMEPIECES</small></div>
+</aside>
+<script>function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');document.getElementById('overlay').classList.toggle('active');}</script>
+
+<section class="hero"><div class="eyebrow">CAREERS AT ALBERTO</div><h1>JOB <span class="gold">OPPORTUNITIES</span></h1><p>Discover the skills and values that matter at Alberto Clocks.</p></section>
+<main><div style="text-align:center;margin-bottom:30px"><div class="eyebrow">BUILD YOUR FUTURE WITH US</div><h2 style="font-size:38px;margin:8px 0">Be Part of <span class="gold">Our Story.</span></h2><p style="color:#999;font-size:12px">We value professionalism, attention to detail and a passion for quality.</p></div>
+<div class="cards" style="grid-template-columns:repeat(2,1fr)">
+<article class="card"><h3>Customer Support</h3><p>Help customers with product questions, website enquiries and general assistance.</p><div class="eyebrow" style="margin-top:15px">CUSTOMER CARE</div></article>
+<article class="card"><h3>Sales &amp; Product Advisor</h3><p>Help visitors understand the collection and the timepieces featured on the website.</p><div class="eyebrow" style="margin-top:15px">SALES</div></article>
+<article class="card"><h3>Digital &amp; Website</h3><p>Support website content, product presentation and the online experience.</p><div class="eyebrow" style="margin-top:15px">DIGITAL</div></article>
+<article class="card"><h3>Marketing &amp; Creative</h3><p>Contribute ideas for brand communication, visual presentation and creative content.</p><div class="eyebrow" style="margin-top:15px">CREATIVE</div></article>
+</div>
+<div class="panel" style="margin-top:22px;border-left:2px solid #c9a45c"><p><strong class="gold">Current vacancies</strong><br>No specific vacancy is currently listed. These are example career areas, not confirmed open positions. Contact us to ask about future opportunities.</p><a class="btn" href="contact.html">CONTACT US</a></div></main>
+<footer><strong>ALBERTO CLOCKS</strong>PREMIUM TIMEPIECES · TIMELESS ELEGANCE</footer>
+</body></html>

@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Collection | Alberto Clocks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#c9a45c;
+    --black:#080808;
+}
+
+body{
+    background:var(--black);
+    color:white;
+    font-family:'Montserrat',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:#b99559;
+    color:#111;
+    text-align:center;
+    padding:9px;
+    font-size:10px;
+    letter-spacing:3px;
+    font-weight:500;
+}
+
+/* HEADER */
+
+.header{
+    padding:23px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#090909;
+    border-bottom:1px solid #29241c;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:32px;
+    letter-spacing:4px;
+    color:var(--gold);
+    font-weight:600;
+}
+
+.logo span{
+    display:block;
+    text-align:center;
+    font-family:'Montserrat',sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:#aaa;
+    margin-top:-4px;
+}
+
+nav{
+    display:flex;
+    gap:32px;
+}
+
+nav a{
+    font-size:11px;
+    letter-spacing:1px;
+    color:#ddd;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+.header-right{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:100px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.small-title{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:5px;
+    margin-bottom:18px;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+}
+
+.hero h1{
+    font-size:68px;
+    font-weight:500;
+    margin-bottom:15px;
+}
+
+.gold{
+    color:var(--gold);
+}
+
+.hero p{
+    color:#ccc;
+    font-size:12px;
+    line-height:2;
+}
+
+/* COLLECTION SECTION */
+
+section{
+    padding:75px 8%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.heading h2{
+    font-size:47px;
+    margin:12px 0;
+}
+
+.heading p{
+    color:#999;
+    font-size:12px;
+}
+
+/* FILTER BUTTONS */
+
+.filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:45px;
+}
+
+.filters button{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:#ddd;
+    padding:12px 25px;
+    cursor:pointer;
+    font-family:Montserrat,sans-serif;
+    font-size:10px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.filters button:hover,
+.filters button.active{
+    background:var(--gold);
+    color:#080808;
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:23px;
+}
+
+.product-card{
+    background:#141414;
+    border:1px solid #302719;
+    padding:13px;
+    transition:.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--gold);
+}
+
+.product-image{
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.06);
+}
+
+.tag{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:var(--gold);
+    color:#080808;
+    padding:7px 10px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.product-info{
+    padding:15px 5px 8px;
+}
+
+.category{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.product-info h3{
+    font-size:25px;
+    margin:9px 0;
+}
+
+.product-info p{
+    color:#999;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.price{
+    color:var(--gold);
+    font-size:15px;
+    font-weight:600;
+    margin:13px 0;
+}
+
+.old-price{
+    color:#777;
+    text-decoration:line-through;
+    font-size:11px;
+    margin-left:7px;
+}
+
+.view-btn{
+    display:block;
+    text-align:center;
+    padding:12px;
+    background:var(--gold);
+    color:#080808;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    background:white;
+}
+
+/* BRAND BANNER */
+
+.banner{
+    background:#17130d;
+    border-top:1px solid #302719;
+    border-bottom:1px solid #302719;
+    text-align:center;
+}
+
+.banner h2{
+    font-size:48px;
+    margin:15px 0;
+}
+
+.banner p{
+    color:#aaa;
+    font-size:12px;
+}
+
+.banner-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:15px 30px;
+    background:var(--gold);
+    color:#080808;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:45px 15px;
+    background:#050505;
+    color:#777;
+    font-size:11px;
+}
+
+footer .logo{
+    margin-bottom:15px;
+}
+
+footer a{
+    color:#aaa;
+    text-decoration:none;
+    margin:10px;
+    display:inline-block;
+}
+
+footer a:hover{
+    color:var(--gold);
+}
+
+footer p{
+    margin-top:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:750px){
+
+    .header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-image img{
+        height:300px;
+    }
+
+    .heading h2{
+        font-size:37px;
+    }
+
+    .banner h2{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    DISCOVER TIMELESS ELEGANCE — ALBERTO CLOCKS
+</div>
+
+<header class="header">
+
+    <a href="index.html" class="logo">
+        ALBERTO
+        <span>PREMIUM TIMEPIECES</span>
+    </a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="products.html">COLLECTION</a>
+        <a href="details.html?watch=classic-gold">DETAILS</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+    <div class="header-right">
+        EST. IN STYLE
+    </div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<header class="hero">
+
+<div class="small-title">THE ART OF TIMEKEEPING</div>
+
+<h1>OUR <span class="gold">COLLECTION</span></h1>
+
+<p>
+Discover exceptional timepieces designed for elegance,
+confidence and timeless sophistication.
+</p>
+
+</header>
+
+<!-- PRODUCTS SECTION -->
+
+<section>
+
+<div class="heading">
+
+<div class="small-title">EXPLORE OUR TIMEPIECES</div>
+
+<h2>Find Your <span class="gold">Perfect Watch</span></h2>
+
+<p>Luxury is not just what you wear. It's how you express yourself.</p>
+
+</div>
+
+<!-- FILTER BUTTONS -->
+
+<div class="filters">
+
+<button class="active" onclick="filterProducts('all',this)">
+ALL WATCHES
+</button>
+
+<button onclick="filterProducts('men',this)">
+MEN'S COLLECTION
+</button>
+
+<button onclick="filterProducts('women',this)">
+WOMEN'S COLLECTION
+</button>
+
+</div>
+
+<!-- PRODUCT CARDS -->
+
+<div class="product-grid">
+
+<!-- PRODUCT 1 -->
+
+<div class="product-card" data-category="men">
+
+<div class="product-image">
+<span class="tag">BEST SELLER</span>
+
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Classic Gold Watch">
+</div>
+
+<div class="product-info">
+
+<div class="category">MEN'S COLLECTION</div>
+
+<h3>Classic Gold</h3>
+
+<p>Elegant design for a timeless personality.</p>
+
+<div class="price">
+Rs. 24,999
+<span class="old-price">Rs. 29,999</span>
+</div>
+
+<a href="details.html?watch=classic-gold" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="product-card" data-category="men">
+
+<div class="product-image">
+<span class="tag">POPULAR</span>
+
+<img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700" alt="Royal Edition Watch">
+</div>
+
+<div class="product-info">
+
+<div class="category">MEN'S COLLECTION</div>
+
+<h3>Royal Edition</h3>
+
+<p>A perfect blend of luxury and confidence.</p>
+
+<div class="price">Rs. 32,999</div>
+
+<a href="details.html?watch=royal-edition" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="product-card" data-category="women">
+
+<div class="product-image">
+<span class="tag">NEW</span>
+
+<img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700" alt="Elite Silver Watch">
+</div>
+
+<div class="product-info">
+
+<div class="category">WOMEN'S COLLECTION</div>
+
+<h3>Elite Silver</h3>
+
+<p>Graceful elegance with a modern finish.</p>
+
+<div class="price">Rs. 28,999</div>
+
+<a href="details.html?watch=elite-silver" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="product-card" data-category="men">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=700" alt="Midnight Black Watch">
+
+</div>
+
+<div class="product-info">
+
+<div class="category">MEN'S COLLECTION</div>
+
+<h3>Midnight Black</h3>
+
+<p>Bold appearance with a sophisticated style.</p>
+
+<div class="price">Rs. 35,999</div>
+
+<a href="details.html?watch=midnight-black" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="product-card" data-category="women">
+
+<div class="product-image">
+<span class="tag">EXCLUSIVE</span>
+
+<img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700" alt="Golden Charm Watch">
+
+</div>
+
+<div class="product-info">
+
+<div class="category">WOMEN'S COLLECTION</div>
+
+<h3>Golden Charm</h3>
+
+<p>Delicate beauty with a luxurious touch.</p>
+
+<div class="price">Rs. 29,999</div>
+
+<a href="details.html?watch=golden-charm" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="product-card" data-category="men">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1506193095-80bc749473f2?w=700" alt="Classic Silver Watch">
+
+</div>
+
+<div class="product-info">
+
+<div class="category">MEN'S COLLECTION</div>
+
+<h3>Classic Silver</h3>
+
+<p>Minimal design for everyday sophistication.</p>
+
+<div class="price">Rs. 27,999</div>
+
+<a href="details.html?watch=classic-silver" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 7 -->
+
+<div class="product-card" data-category="women">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=700" alt="Rose Elegance Watch">
+
+</div>
+
+<div class="product-info">
+
+<div class="category">WOMEN'S COLLECTION</div>
+
+<h3>Rose Elegance</h3>
+
+<p>Beautiful details with a graceful appearance.</p>
+
+<div class="price">Rs. 31,999</div>
+
+<a href="details.html?watch=rose-elegance" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 8 -->
+
+<div class="product-card" data-category="men">
+
+<div class="product-image">
+<span class="tag">LIMITED STYLE</span>
+
+<img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=700" alt="Prestige Black Watch">
+
+</div>
+
+<div class="product-info">
+
+<div class="category">MEN'S COLLECTION</div>
+
+<h3>Prestige Black</h3>
+
+<p>Contemporary luxury for every occasion.</p>
+
+<div class="price">Rs. 38,999</div>
+
+<a href="details.html?watch=prestige-black" class="view-btn">VIEW DETAILS →</a>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- BRAND BANNER -->
+
+<section class="banner">
+
+<div class="small-title">ALBERTO CLOCKS</div>
+
+<h2>Time Is Your <span class="gold">Greatest Luxury.</span></h2>
+
+<p>
+Choose a watch that reflects your personality
+and makes every moment special.
+</p>
+
+<a href="about.html" class="banner-btn">
+DISCOVER OUR STORY
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="logo">ALBERTO CLOCKS</div>
+
+<p>TIMELESS DESIGN. ENDLESS ELEGANCE.</p>
+
+<br>
+
+<a href="index.html">HOME</a>
+<a href="about.html">ABOUT</a>
+<a href="products.html">COLLECTION</a>
+<a href="contact.html">CONTACT</a>
+
+<p>© 2026 ALBERTO CLOCKS. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+<!-- JAVASCRIPT FILTER -->
+
+<script>
+
+function filterProducts(category,button){
+
+let products=document.querySelectorAll('.product-card');
+
+products.forEach(function(product){
+
+if(category==='all' || product.dataset.category===category){
+
+product.style.display='block';
+
+}else{
+
+product.style.display='none';
+
+}
+
+});
+
+document.querySelectorAll('.filters button').forEach(function(btn){
+btn.classList.remove('active');
+});
+
+button.classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
